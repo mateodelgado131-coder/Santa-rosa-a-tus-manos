@@ -1,0 +1,192 @@
+<<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SantaRosaAtusManos — Vive la experiencia local</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f3fbf7;color:#08304B;line-height:1.5}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+.site-header{background:#fff;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:10}
+.header-grid{display:flex;justify-content:space-between;align-items:center;padding:10px 0;flex-wrap:wrap}
+.brand h1{font-size:22px;color:#2D9CDB}
+.tagline{font-size:13px;color:#27AE60}
+.nav a{margin-left:15px;color:#2D9CDB;text-decoration:none;font-weight:600;cursor:pointer}
+.nav a:hover{color:#27AE60}
+.section{display:none}
+.section.active{display:block;animation:fade 0.3s ease-in}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hero{padding:50px 0;background:linear-gradient(135deg,#e8f7ff,#f3fbf7);text-align:center}
+.hero h2{font-size:26px;margin-bottom:10px;color:#08304B}
+.hero p{color:#08304B;opacity:0.8}
+.listings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.card{background:white;padding:14px;border-radius:12px;box-shadow:0 5px 15px rgba(8,48,75,0.1)}
+.card h3{margin-bottom:6px;color:#2D9CDB}
+.meta{font-size:13px;color:#27AE60;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{background:#f0fdf4;color:#27AE60;padding:4px 8px;border-radius:8px;font-size:12px}
+.card button{margin-top:6px;padding:8px 10px;border:none;border-radius:8px;cursor:pointer;font-weight:600}
+.card button:first-of-type{background:#2D9CDB;color:white;margin-right:6px}
+.card button:last-of-type{background:#27AE60;color:white}
+.contact-form{display:flex;flex-direction:column;gap:10px;margin-top:10px;max-width:500px;margin:auto}
+.contact-form input,.contact-form textarea{padding:10px;border-radius:8px;border:1px solid #ddd}
+.contact-form button{padding:10px;border-radius:8px;border:none;background:#2D9CDB;color:white;font-weight:600;cursor:pointer}
+.site-footer{padding:20px 0;text-align:center;background:#f3fbf7;color:#08304B;margin-top:30px}
+iframe{border-radius:12px;border:none}
+.btn-primary{background:#2D9CDB;color:white;padding:8px 14px;border:none;border-radius:8px;cursor:pointer;font-weight:600}
+.btn-primary:hover{background:#27AE60}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-grid">
+    <div class="brand">
+      <h1>SantaRosaAtusManos</h1>
+      <p class="tagline">Vive la experiencia local</p>
+    </div>
+    <nav class="nav">
+      <a onclick="showSection('inicio')">Inicio</a>
+      <a onclick="showSection('mapa')">Mapa</a>
+      <a onclick="showSection('buses')">Buses</a>
+      <a onclick="showSection('sitios')">Sitios</a>
+      <a onclick="showSection('traductor')">Traductor</a>
+      <a onclick="showSection('resenas')">Reseñas</a>
+      <a onclick="showSection('contacto')">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- INICIO -->
+  <section id="inicio" class="section active">
+    <div class="hero">
+      <h2>Descubre los sabores, paisajes y experiencias únicas de Santa Rosa</h2>
+      <p>Tu guía práctica para encontrar alojamientos, restaurantes, actividades y lugares culturales.</p>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section id="mapa" class="section">
+    <h2 style="text-align:center;margin:20px 0;">Mapa turístico</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.138219048165!2d-75.62353648520872!3d5.4936256956575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e408ba3321ee6ab%3A0x123456789abcdef!2sSanta%20Rosa%20de%20Cabal!5e0!3m2!1ses-419!2sus!4v1700000000000!5m2!1ses-419!2sus" width="100%" height="400"></iframe>
+  </section>
+
+  <!-- BUSES -->
+  <section id="buses" class="section">
+    <h2 style="text-align:center;margin:20px 0;">Sección de buses</h2>
+    <div class="card">
+      <h3>Horarios principales</h3>
+      <p>Desde Santa Rosa → Pereira: cada 20 min.</p>
+      <p>Pereira → Santa Rosa: cada 25 min.</p>
+      <p>Empresas: Expreso Alcalá, CootransSantaRosa</p>
+      <button class="btn-primary" onclick="alert('Compra de tiquetes próximamente disponible')">Comprar tiquete</button>
+    </div>
+  </section>
+
+  <!-- SITIOS RECOMENDADOS -->
+  <section id="sitios" class="section">
+    <h2 style="text-align:center;margin:20px 0;">Sitios recomendados</h2>
+    <div class="listings-grid" id="sitiosGrid"></div>
+  </section>
+
+  <!-- TRADUCTOR -->
+  <section id="traductor" class="section">
+    <h2 style="text-align:center;margin:20px 0;">Traductor rápido</h2>
+    <div class="contact-form">
+      <input id="texto" placeholder="Escribe una palabra o frase">
+      <select id="idioma">
+        <option value="en">Inglés</option>
+        <option value="fr">Francés</option>
+        <option value="pt">Portugués</option>
+      </select>
+      <button class="btn-primary" onclick="traducir()">Traducir</button>
+      <p id="traduccion" style="text-align:center;"></p>
+    </div>
+  </section>
+
+  <!-- RESEÑAS Y PAGOS -->
+  <section id="resenas" class="section">
+    <h2 style="text-align:center;margin:20px 0;">Reseñas y pagos</h2>
+    <div class="contact-form">
+      <textarea id="reseña" placeholder="Escribe tu reseña..."></textarea>
+      <button class="btn-primary" onclick="enviarResena()">Enviar reseña</button>
+      <button class="btn-primary" onclick="alert('Pasarela de pagos en desarrollo')">Pagar servicios</button>
+      <p id="mensajeResena" style="text-align:center;color:#27AE60;"></p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section">
+    <h2 style="text-align:center;margin:20px 0;">Contacto y sugerencias</h2>
+    <form id="contactForm" class="contact-form" onsubmit="return false;">
+      <input id="name" placeholder="Tu nombre" required>
+      <input id="email" placeholder="Tu correo" type="email" required>
+      <textarea id="message" placeholder="Escribe tu sugerencia..." rows="4"></textarea>
+      <button id="sendBtn" class="btn-primary">Enviar sugerencia</button>
+      <p id="contactFeedback" class="muted" hidden>¡Gracias! Tu sugerencia fue registrada localmente.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© SantaRosaAtusManos 2025 — Vive la experiencia local</p>
+</footer>
+
+<script>
+const data = [
+  {name:"Termales Santa Rosa de Cabal",category:"Turismo",desc:"Aguas termales naturales y cascada de 95 metros.",tags:["Aguas Termales","Naturaleza"]},
+  {name:"Café de Leo",category:"Comida",desc:"Café local y postres artesanales.",tags:["Café","Postres"]},
+  {name:"Monasterio San José",category:"Cultura",desc:"Arquitectura tradicional y espiritualidad.",tags:["Cultura","Arquitectura"]}
+];
+
+// render sitios recomendados
+document.getElementById("sitiosGrid").innerHTML = data.map(item => `
+  <div class="card">
+    <h3>${item.name}</h3>
+    <div class="meta">${item.category}</div>
+    <p>${item.desc}</p>
+    <div class="tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    <button onclick="alert('Más información de ${item.name}')">Ver detalles</button>
+  </div>
+`).join('');
+
+// cambio de secciones
+function showSection(id){
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// reseñas
+function enviarResena(){
+  const r = document.getElementById('reseña').value;
+  if(!r.trim()) return alert('Escribe una reseña antes de enviar.');
+  document.getElementById('mensajeResena').textContent = '✅ ¡Gracias por tu reseña!';
+  document.getElementById('reseña').value = '';
+}
+
+// contacto
+document.getElementById("sendBtn").onclick = () => {
+  const fb = document.getElementById("contactFeedback");
+  fb.hidden = false;
+  fb.textContent = "✅ ¡Gracias por tu mensaje!";
+};
+
+// traductor simulado
+function traducir(){
+  const txt = document.getElementById('texto').value.trim();
+  const lang = document.getElementById('idioma').value;
+  if(!txt) return alert('Escribe algo para traducir.');
+  const dic = {
+    en: 'English translation of "'+txt+'"',
+    fr: 'Traduction française de "'+txt+'"',
+    pt: 'Tradução em português de "'+txt+'"'
+  };
+  document.getElementById('traduccion').textContent = dic[lang];
+}
+</script>
+
+</body>
+</html>
